@@ -1,0 +1,38 @@
+# ----------------------------------------
+# 限制 Prometheus Server 只部署在 infra node
+server:
+  nodeSelector:
+    node-role: infra
+  tolerations:
+    - key: "role"
+      operator: "Equal"
+      value: "infra"
+      effect: "NoSchedule"
+  service:
+    type: NodePort
+    servicePort: 9090
+    nodePort: 30090
+
+
+# ----------------------------------------
+# 限制 kube-state-metrics 去另外一個 yaml 檔做
+
+kube-state-metrics:
+  enabled: false
+ 
+
+# ----------------------------------------
+# node-exporter 安裝於所有節點（無限制）
+nodeExporter:
+  enabled: true
+  tolerations: []  # 可省略或留空
+
+
+prometheus-pushgateway:
+  enabled: false
+
+alertmanager:
+  enabled: false
+
+ 
+

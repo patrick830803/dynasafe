@@ -1,0 +1,10 @@
+# 允許忽略所有 taint，使其可在任意節點運行
+tolerations:
+  - operator: "Exists"
+
+# 不指定 nodeSelector，讓 scheduler 自由選擇節點
+nodeSelector: {}
+
+args:
+  - --kubelet-insecure-tls
+  - --kubelet-preferred-address-types=InternalIP,Hostname,ExternalIP

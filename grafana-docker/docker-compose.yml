@@ -1,0 +1,29 @@
+version: '3.7'
+
+services:
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    restart: always
+    ports:
+      - "3000:3000"
+    networks:
+      - kind   # 把 Grafana 放到 Kind 的 network
+    volumes:
+      - grafana-storage:/var/lib/grafana
+      - ./provisioning:/etc/grafana/provisioning
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+
+
+volumes:
+  grafana-storage:
+
+
+networks:
+  kind:
+    external: true   # 告訴 docker-compose 使用現有的 network (kind)
+
+
+
